@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4e550ee8-7047-42d0-acd4-44de9806a005
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expanding the Bandwidth of Your Voice · The Embodiment Guide by Haptic Body</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#E7EAE3; --surface:#F2F3EE; --ink:#22302B; --muted:#5C6963; --line:#C8CEC5;
+  --b1:#8C6A3F; --b2:#B05E6C; --b3:#7E66A0; --b4:#4F84A8;
+  --band:var(--b1);
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A211F; --surface:#222B28; --ink:#E5E9E3; --muted:#9AA7A1; --line:#36423E;
+    --b1:#CDA46E; --b2:#E2909D; --b3:#B9A0D8; --b4:#8BBCDC;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A211F; --surface:#222B28; --ink:#E5E9E3; --muted:#9AA7A1; --line:#36423E;
+  --b1:#CDA46E; --b2:#E2909D; --b3:#B9A0D8; --b4:#8BBCDC;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 40px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.5vw,2.5rem);line-height:1.1;margin:0 0 10px;letter-spacing:-0.01em}
+.intro{color:var(--muted);margin:0 0 28px;max-width:56ch}
+.intro-block{margin:0 0 28px;max-width:60ch}
+.intro-block p{color:var(--muted);margin:0 0 10px}
+.intro-block p:last-child{margin-bottom:0}
+.intro-block b{color:var(--ink);font-weight:600}
+.section-title{font-family:var(--serif);font-weight:400;font-size:1.4rem;line-height:1.25;margin:0 0 10px;color:var(--ink)}
+.intro-sub{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:1.1rem;margin:18px 0 8px}
+
+.stage{display:grid;grid-template-columns:76px 1fr;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.ladder{position:relative;height:380px}
+.bar{position:absolute;width:6px;border-radius:3px;opacity:.22;transition:opacity .5s, width .5s}
+.bar.on{opacity:1;width:8px}
+.rail{position:absolute;left:52px;top:0;bottom:0;width:1px;background:var(--line)}
+.rung{position:absolute;left:47px;width:11px;height:11px;margin-bottom:-5.5px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);transition:transform .25s, background .25s, border-color .25s, box-shadow .4s}
+.rung.inband{border-color:var(--band)}
+.rung.now{background:var(--band);border-color:var(--band);transform:scale(1.55);box-shadow:0 0 0 6px color-mix(in srgb, var(--band) 22%, transparent)}
+
+.main{display:flex;flex-direction:column;min-width:0}
+.band-name{font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1.2;color:var(--band);margin:0;transition:color .5s;min-height:1.8rem}
+.band-hint{color:var(--muted);margin:2px 0 0;min-height:1.5em}
+.note{font-family:var(--serif);font-weight:300;font-size:clamp(5rem,16vw,8rem);line-height:1;margin:18px 0 8px;letter-spacing:-0.03em;font-variant-numeric:lining-nums}
+.note.breath{font-size:clamp(2.1rem,6.5vw,3.1rem);line-height:1.1;font-style:italic;color:var(--muted)}
+.cue{color:var(--muted);margin:0 0 auto;min-height:1.5em}
+.cue.prompt{color:var(--band);font-weight:700;font-size:1.25rem;animation:cuePop .25s ease-out}
+@keyframes cuePop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.progress{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:24px}
+.progress span{display:block;height:100%;width:0;background:var(--band);transition:width .3s linear, background .5s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.875rem;margin-top:8px}
+
+.controls{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;border-radius:999px;padding:11px 22px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--surface)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--band);outline-offset:3px}
+
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px;margin-top:28px}
+label{display:block;font-size:.875rem;font-weight:500;margin-bottom:6px}
+select{width:100%;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--band)}
+.small{color:var(--muted);font-size:.8125rem;margin-top:4px}
+.check{display:flex;align-items:center;gap:8px;font-size:.9375rem;margin-top:6px}
+.check input{width:18px;height:18px;accent-color:var(--band)}
+.foot{color:var(--muted);font-size:.8125rem;margin-top:28px;max-width:60ch}
+.brand{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.brand span{font-weight:400;letter-spacing:.08em}
+.signoff{color:var(--muted);font-size:.8125rem;margin-top:10px}
+
+.sound-note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 24px}
+.resonance-figure{margin:0 0 28px}
+.resonance-figure img{display:block;width:100%;height:auto;border-radius:14px}
+.sound-note p{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.5}
+.sound-note p+p{margin-top:6px}
+.sound-note b{color:var(--ink);font-weight:600}
+
+
+.view[hidden]{display:none !important}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;margin:0 0 6px}
+.panel .lede{color:var(--muted);margin:0 0 22px;max-width:56ch}
+.linkbtn{background:none;border:none;color:var(--muted);text-decoration:underline;font-weight:500;padding:11px 8px}
+.log{margin-top:36px}
+.log h2{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin:0 0 4px}
+.log .lede{color:var(--muted);margin:0 0 14px;font-size:.9375rem}
+.entry{border-top:1px solid var(--line);padding:12px 0}
+.entry .when{font-weight:500}
+.entry .detail{color:var(--muted);font-size:.9375rem}
+.note-small{color:var(--muted);font-size:.8125rem}
+.note-small a{color:inherit}
+.entry .linkbtn{padding:6px 0;font-size:.875rem}
+
+.zones{display:grid;gap:10px;margin:0 0 20px}
+.zone{display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:10px}
+.zone .zlabel{font-weight:500;font-size:.9375rem}
+.zone .ztrack{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.zone .zfill{height:100%;border-radius:4px;transition:width .6s}
+.zone .zfrac{color:var(--muted);font-size:.8125rem;font-variant-numeric:tabular-nums;text-align:right;min-width:34px}
+.score-big{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,7vw,3.6rem);line-height:1;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.score-sub{color:var(--muted);margin:0 0 22px}
+.trend-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+.trend-box h3{font-family:var(--serif);font-weight:400;font-size:1.15rem;margin:0 0 4px}
+.trend-box p.d{color:var(--muted);font-size:.9375rem;margin:0 0 10px}
+.trend{display:flex;align-items:flex-end;gap:5px;height:56px}
+.trend .tcol{flex:1;min-width:3px;border-radius:3px 3px 0 0;background:var(--band);opacity:.85}
+.trend-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:6px}
+.mic-note{color:var(--muted);font-size:.8125rem;margin-top:6px;min-height:1.2em}
+
+@media (max-width:520px){
+  .panel{padding:18px}
+  .stage{grid-template-columns:60px 1fr;gap:18px;padding:18px}
+  .ladder{height:320px}
+  .rail{left:40px}.rung{left:35px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="brand">The Embodiment Guide <span>by Haptic Body</span></p>
+  <h1>Expanding the Bandwidth of Your Voice</h1>
+  <div class="intro-block">
+    <p>Your voice carries more than sound. It carries emotion, sensation, and expression.</p>
+    <p>Sometimes, certain notes in our vocal range become difficult to access. We may struggle to hear them accurately, find them with our voice, or sustain their resonance.</p>
+    <p>This practice invites you to rediscover those sounds by learning to hear them, feel their vibration, and gradually resonate with them.</p>
+    <p class="intro-sub">Why we use water</p>
+    <p>Holding a small amount of water at the front of your mouth gently changes the space and sensation within your face. It can encourage a sense of expansion through the facial tissues and help you soften unnecessary tension around the tongue and jaw.</p>
+    <p>As you hum, direct your awareness toward the mask of your face — the area around your lips, cheeks, and nose. Feel for vibration there, allowing your throat to remain relaxed and open rather than pushing the sound from your neck.</p>
+    <p>The intention is to create more freedom for sound to resonate through the tissues of your face, while exploring the emotional qualities that different notes may bring forward.</p>
+    <p><b>Keep a glass of water nearby.</b> Between each section, swallow, breathe, and take another small sip.</p>
+  </div>
+
+  <div class="sound-note">
+    <p><b>Not hearing anything?</b> On iPhone, check the physical mute switch on the side of the phone above the volume buttons — flip it so no orange shows. That's separate from your volume buttons and from the Volume slider below.</p>
+    <p>The lowest notes (the "Ground" zone) are quiet on small phone speakers even with sound working. Headphones help, especially early in the climb.</p>
+  </div>
+
+  <figure class="resonance-figure">
+    <img src="/__l5e/assets-v1/30454340-6b7a-4258-b691-e163c0428bc2/creating-space-for-resonance.png" alt="Creating Space for Resonance: a three-step guide to the water technique. Step 1, Hold — take a tiny sip of water and hold it gently at the front of your mouth, between your lips and tongue. Step 2, Soften — let your mouth, jaw, and the root of your tongue relax, keeping your throat easy and open. Step 3, Resonate — as you hum, direct the vibration toward the mask of your face: your lips, cheeks, and nose.">
+  </figure>
+
+  <section class="view panel" id="v-before" aria-label="Before you begin">
+    <h2>Before you begin</h2>
+    <p class="lede">Take a moment to notice your voice as it is right now. There are no right answers. This is just where you're starting today.</p>
+    <p class="lede">For the fuller before-and-after picture, Voice Aura comes first — make your "before" there, then come back here to climb.</p>
+    <div class="controls">
+      <button id="toPractice">Begin the climb</button>
+    </div>
+  </section>
+
+  <section class="view stage" id="v-practice" hidden aria-label="Voice practice">
+    <div class="ladder" id="ladder" aria-hidden="true"><div class="rail"></div></div>
+    <div class="main">
+      <p class="band-name" id="bandName">Ready when you are</p>
+      <p class="band-hint" id="bandHint">Choose your range below, then press Start.</p>
+      <div class="note" id="note" aria-live="polite">—</div>
+      <p class="cue" id="cue"></p>
+      <div class="progress"><span id="bar"></span></div>
+      <div class="meta"><span id="step">0 of 24 notes</span><span id="cycleTime"></span></div>
+      <div class="controls">
+        <button id="play">Start</button>
+        <button id="restart" class="ghost">Restart</button>
+        <button id="endHere" class="ghost">I'm finished</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view panel" id="v-results" hidden aria-label="Your resonance for this climb">
+    <h2>Your resonance for this climb</h2>
+    <div class="score-big" id="scoreBig">—</div>
+    <p class="score-sub" id="scoreSub">notes matched</p>
+    <div class="zones" id="zones"></div>
+    <p class="lede" id="gapNote"></p>
+    <p class="lede" id="returnCue" hidden>Return to Voice Aura to record your after and see your before-and-after comparison.</p>
+    <div class="controls">
+      <button id="returnToAura" hidden>Return to Voice Aura</button>
+      <button class="ghost" id="saveLog">Save to my progress</button>
+      <button class="ghost" id="copyNotes">Copy for Field Notes</button>
+      <button class="ghost" id="again">Practice again</button>
+    </div>
+    <p class="note-small" id="saveNote"></p>
+    <p class="note-small" id="copyNote"></p>
+  </section>
+
+  <div class="settings">
+    <div>
+      <label for="range">Your voice range</label>
+      <select id="range"></select>
+      <div class="small">Pick the one that feels comfortable at both ends.</div>
+    </div>
+    <div>
+      <label for="dur">Time on each note</label>
+      <input type="range" id="dur" min="2" max="5" step="0.1" value="2">
+      <div class="small" id="durLabel"></div>
+    </div>
+    <div>
+      <label for="vol">Volume</label>
+      <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7">
+      <label class="check"><input type="checkbox" id="loop"> Keep climbing on repeat</label>
+    </div>
+    <div>
+      <label for="pitchCheck">Pitch check</label>
+      <label class="check"><input type="checkbox" id="pitchCheck" checked autocomplete="off"> Check my pitch as I climb</label>
+      <div class="small">The app listens through your mic and tells you when you've landed on each note. Turn this off to just listen and hum, like before.</div>
+      <p class="mic-note" id="micNote"></p>
+    </div>
+    <div>
+      <label for="hideNotes">Note names</label>
+      <label class="check"><input type="checkbox" id="hideNotes"> Hide the note name</label>
+      <div class="small">Keeps your eyes and mind out of it — you'll still hear the tone (and the spoken note, if pitch check is on), just without seeing the letter.</div>
+    </div>
+  </div>
+
+  <section class="log" aria-label="Your progress">
+    <h2>Your progress</h2>
+    <p class="lede">Each saved session appears here, along with its recordings, so you can hear your voice changing over time. Everything is kept only on this device and is never sent anywhere.</p>
+    <div id="trendBox"></div>
+    <div id="logList"></div>
+    <p class="note-small" id="logNote"></p>
+    <button class="linkbtn" id="clearLog" hidden>Clear my progress log</button>
+  </section>
+
+  <p class="foot">Headphones help with the lowest notes, since small phone speakers soften them. On iPhone, switch off silent mode to hear the tones.</p>
+  <p class="signoff">The Embodiment Guide by Haptic Body</p>
+</div>
+
+<script>
+(function(){
+  const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+  const WHITE=[0,2,4,5,7,9,11];
+  const RANGES=[
+    {id:'deeper', label:'Deeper voice (E2 to E4)', start:40},
+    {id:'lowmid', label:'Lower-middle voice (A2 to A4)', start:45},
+    {id:'middle', label:'Middle voice (C3 to C5)', start:48},
+    {id:'highmid',label:'Higher-middle voice (F3 to F5)', start:53},
+    {id:'higher', label:'Higher voice (A3 to A5)', start:57}
+  ];
+  const BANDS=[
+    {name:'Ground', quality:'Gravity & Authority',  hint:'Feel for a sense of weight and calm, letting the sound settle without pressing down.', from:0, color:'--b1'},
+    {name:'Belly',  quality:'Vitality & Presence',  hint:'Roomy and supported from your breath. Notice where you perceive core resonance.', from:3, color:'--b2'},
+    {name:'Heart',  quality:'Warmth & Connection',  hint:'Open and forward. Notice the warm, conversational quality in your chest and throat.', from:6, color:'--b3'},
+    {name:'Crown',  quality:'Clarity & Focus',      hint:'Light and lifted into your cheekbones and nose. Clear tone with no pushing.', from:9, color:'--b4'}
+  ];
+  const BAND_SIZE=6, TOTAL=15;
+  const SIP_FIRST={title:'Take a sip of water',hint:'Let it rest in your mouth, lips soft. The first note is coming.',secs:5};
+  const SWALLOW={title:'Swallow and breathe',hint:'Let the water go down. Take a full, easy breath.',secs:4};
+  const SIP={title:'Take a fresh sip',hint:'Hold it gently in your mouth and let the next notes hum through the water.',secs:4};
+
+  const $=id=>document.getElementById(id);
+  const els={ladder:$('ladder'),bandName:$('bandName'),bandHint:$('bandHint'),note:$('note'),cue:$('cue'),bar:$('bar'),step:$('step'),cycleTime:$('cycleTime'),play:$('play'),restart:$('restart'),range:$('range'),dur:$('dur'),durLabel:$('durLabel'),vol:$('vol'),loop:$('loop'),pitchCheck:$('pitchCheck'),hideNotes:$('hideNotes')};
+
+  RANGES.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.label;els.range.appendChild(o)});
+  els.range.value='middle';
+
+  // ---- tab-shell navigation: only meaningful when embedded as Step 2 of the two-step nav ----
+  const inIframe=(function(){try{return window.self!==window.top}catch(e){return true}})();
+  function goToAuraTab(){
+    try{ window.parent.postMessage({type:'embodiment-guide-nav', tab:'aura'}, '*'); }catch(e){}
+  }
+  function postProgress(event){
+    try{ window.parent.postMessage({type:'embodiment-guide-progress', event:event}, '*'); }catch(e){}
+  }
+  if(inIframe){ $('returnToAura').hidden=false; $('returnCue').hidden=false; }
+  $('returnToAura').addEventListener('click', goToAuraTab);
+
+  function nameOf(m){return NAMES[m%12]+(Math.floor(m/12)-1)}
+
+  function freqOf(m){return 440*Math.pow(2,(m-69)/12)}
+  function scaleFrom(start){const out=[];let m=start;while(out.length<TOTAL){if(WHITE.includes(m%12))out.push(m);m++}return out}
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+  let notes=[], seq=[], idx=0, playing=false, timer=null, ctx=null, master=null, current=null;
+  let micOK=false, micStream=null, analyser=null;
+  let pitchResults=[], warnedLong=false, lastClimb=null;
+
+  // The guided practice's subjective check-in questions (throat openness, low/high notes,
+  // one-word reflection) were removed — Voice Aura's three-slider check-in and optional
+  // written reflection are now the only place users record how the experience felt.
+  // escHtml and the `e.checkin.word` read in renderLog() below are kept so sessions saved
+  // before this change still display correctly; new sessions simply won't have that field.
+  function escHtml(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML}
+  const TOLERANCE_CENTS=60;
+  const NOTE_GAP_MS=950;
+
+  function wait(ms){return new Promise(res=>{timer=setTimeout(res,ms)})}
+
+  async function ensureMic(){
+    if(micOK) return true;
+    try{
+      micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+      ensureAudio();
+      const src=ctx.createMediaStreamSource(micStream);
+      analyser=ctx.createAnalyser(); analyser.fftSize=1024; analyser.smoothingTimeConstant=0;
+      src.connect(analyser);
+      micOK=true; $('micNote').textContent='';
+      return true;
+    }catch(e){
+      micOK=false;
+      $('micNote').textContent='Microphone access isn\'t available, so pitch checking is off for this session — you can still climb by ear.';
+      els.pitchCheck.checked=false; updateTiming();
+      return false;
+    }
+  }
+
+  function pitchOn(){ return els.pitchCheck.checked && micOK; }
+
+  function autoCorrelate(buf,sampleRate){
+    const SIZE=buf.length;
+    let rms=0; for(let i=0;i<SIZE;i++) rms+=buf[i]*buf[i];
+    rms=Math.sqrt(rms/SIZE);
+    if(rms<0.012) return -1;
+    const minLag=Math.max(2,Math.floor(sampleRate/1100));
+    const maxLag=Math.min(SIZE-2,Math.floor(sampleRate/70));
+    const corr=(lag)=>{let s=0;for(let i=0;i<SIZE-lag;i++)s+=buf[i]*buf[i+lag];return s};
+    // Raw correlation is naturally highest near lag=0 and decays from there; skip past
+    // that initial downward slope so we don't lock onto it instead of the true period.
+    let lag=minLag, prev=corr(lag);
+    while(lag<maxLag){
+      const next=corr(lag+1);
+      if(next>=prev) break;
+      lag++; prev=next;
+    }
+    let bestLag=-1, bestCorr=0;
+    for(; lag<=maxLag; lag++){
+      const s=corr(lag);
+      if(s>bestCorr){bestCorr=s; bestLag=lag}
+    }
+    if(bestLag<0) return -1;
+    const y1=corr(bestLag-1), y2=bestCorr, y3=corr(bestLag+1);
+    let outLag=bestLag;
+    const denom=(y1-2*y2+y3);
+    if(denom) outLag=bestLag+0.5*(y1-y3)/denom;
+    if(outLag<=0) return -1;
+    return sampleRate/outLag;
+  }
+
+  function listenFor(ms,targetFreq){
+    return new Promise(resolve=>{
+      if(!micOK){ resolve({hit:false,tooLong:false}); return; }
+      const buf=new Float32Array(analyser.fftSize);
+      const start=performance.now();
+      let done=false;
+      function tick(){
+        if(done) return;
+        const elapsed=performance.now()-start;
+        analyser.getFloatTimeDomainData(buf);
+        const freq=autoCorrelate(buf,ctx.sampleRate);
+        if(freq>0){
+          const cents=1200*Math.log2(freq/targetFreq);
+          if(Math.abs(cents)<=TOLERANCE_CENTS){ done=true; resolve({hit:true,cents}); return; }
+        }
+        if(elapsed>=ms){ done=true; resolve({hit:false,tooLong:freq>0}); return; }
+        timer=setTimeout(tick,60);
+      }
+      tick();
+    });
+  }
+
+  async function runListenNote(s){
+    const target=freqOf(s.midi), d=dur();
+    let attempt=0, hit=false, cents=null;
+    while(attempt<3 && playing){
+      attempt++;
+      els.cue.classList.remove('prompt');
+      els.cue.textContent = attempt===1 ? 'Catch it in your ear first.' : 'Once more.';
+      playTone(target, d*0.85);
+      await wait(d*1000);
+      if(!playing) return;
+      els.cue.textContent='Vocalize'; els.cue.classList.add('prompt');
+      await wait(650);
+      if(!playing) return;
+      els.cue.classList.remove('prompt');
+      const res=await listenFor(1500,target);
+      if(!playing) return;
+      if(res.hit){ hit=true; cents=res.cents; els.cue.textContent='Right there.'; await wait(NOTE_GAP_MS); break; }
+      if(res.tooLong && !warnedLong){
+        warnedLong=true;
+        els.cue.textContent='That\'s enough — just a moment on the note is plenty.';
+        await wait(900); if(!playing) return;
+      }
+    }
+    if(!playing) return;
+    pitchResults.push({band:s.band,pos:s.pos,midi:s.midi,hit,attempts:attempt,cents});
+    if(!hit){ els.cue.textContent='Moving on.'; await wait(NOTE_GAP_MS); if(!playing) return; }
+    idx++; next();
+  }
+
+  const rungs=[], bars=[];
+  for(let i=0;i<TOTAL;i++){const d=document.createElement('div');d.className='rung';d.style.bottom=(i/(TOTAL-1)*100)+'%';els.ladder.appendChild(d);rungs.push(d)}
+  BANDS.forEach((b,bi)=>{const d=document.createElement('div');d.className='bar';d.style.left=(bi*9)+'px';d.style.bottom=(b.from/(TOTAL-1)*100)+'%';d.style.height=((BAND_SIZE-1)/(TOTAL-1)*100)+'%';d.style.background='var('+b.color+')';els.ladder.appendChild(d);bars.push(d)});
+
+  function dur(){return parseFloat(els.dur.value)}
+  function noteCount(){return seq.filter(s=>s.type==='note').length}
+  function updateTiming(){
+    const d=dur(), gap=NOTE_GAP_MS/1000;
+    const extra=els.pitchCheck.checked?BANDS.length*BAND_SIZE*2.6:BANDS.length*BAND_SIZE*gap;
+    const total=Math.round(BANDS.length*BAND_SIZE*d+extra+SIP_FIRST.secs+(BANDS.length-1)*(SWALLOW.secs+SIP.secs));
+    els.durLabel.textContent=d.toFixed(1)+' seconds per note';
+    els.cycleTime.textContent='One climb ≈ '+Math.floor(total/60)+':'+String(total%60).padStart(2,'0');
+  }
+
+  function build(again){
+    notes=scaleFrom(RANGES.find(r=>r.id===els.range.value).start);
+    seq=[]; let last=null;
+    if(again){ seq.push({type:'cue',band:0,...SWALLOW},{type:'cue',band:0,...SIP}); }
+    else { seq.push({type:'cue',band:0,...SIP_FIRST}); }
+    BANDS.forEach((b,bi)=>{
+      if(bi>0) seq.push({type:'cue',band:bi,...SWALLOW},{type:'cue',band:bi,...SIP});
+      const pool=shuffle(notes.slice(b.from,b.from+BAND_SIZE).map((m,k)=>({m,pos:b.from+k})));
+      if(last!==null && pool[0].m===last){[pool[0],pool[1]]=[pool[1],pool[0]]}
+      pool.forEach(p=>seq.push({type:'note',band:bi,midi:p.m,pos:p.pos}));
+      last=pool[pool.length-1].m;
+    });
+    idx=0;
+    if(!again){ pitchResults=[]; warnedLong=false; }
+  }
+
+  function setBand(bi){
+    const b=BANDS[bi];
+    document.documentElement.style.setProperty('--band','var('+b.color+')');
+    els.bandName.textContent=b.name+' · '+b.quality; els.bandHint.textContent=b.hint;
+    bars.forEach((el,i)=>el.classList.toggle('on',i===bi));
+    rungs.forEach((r,i)=>r.classList.toggle('inband',i>=b.from&&i<b.from+BAND_SIZE));
+  }
+
+  function ensureAudio(){
+    if(!ctx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      ctx=new AC(); master=ctx.createGain(); master.gain.value=parseFloat(els.vol.value); master.connect(ctx.destination);
+    }
+    if(ctx.state==='suspended') ctx.resume();
+  }
+
+  function playTone(freq,len){
+    const t=ctx.currentTime, peak=0.3;
+    const g=ctx.createGain();
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(peak,t+0.09);
+    g.gain.setValueAtTime(peak,Math.max(t+0.1,t+len-0.4));
+    g.gain.linearRampToValueAtTime(0,t+len);
+    const f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=Math.min(2600,freq*7); f.Q.value=0.5;
+    const o1=ctx.createOscillator(); o1.type='triangle'; o1.frequency.value=freq;
+    const o2=ctx.createOscillator(); o2.type='sine'; o2.frequency.value=freq*2;
+    const g2=ctx.createGain(); g2.gain.value=freq<150?0.45:0.2;
+    o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(master);
+    o1.start(t); o2.start(t); o1.stop(t+len+0.05); o2.stop(t+len+0.05);
+    current={g,o1,o2};
+  }
+  function stopTone(){
+    if(!current||!ctx) return;
+    const t=ctx.currentTime;
+    try{current.g.gain.cancelScheduledValues(t);current.g.gain.setValueAtTime(current.g.gain.value,t);current.g.gain.linearRampToValueAtTime(0,t+0.12);current.o1.stop(t+0.15);current.o2.stop(t+0.15)}catch(e){}
+    current=null;
+  }
+
+  function stepLabel(){
+    const done=seq.slice(0,idx+1).filter(s=>s.type==='note').length;
+    els.step.textContent=done+' of '+noteCount()+' notes';
+  }
+
+  function next(){
+    if(!playing) return;
+    if(idx>=seq.length){
+      if(els.loop.checked){ build(true); }
+      else { finish(); return; }
+    }
+    const s=seq[idx];
+    setBand(s.band);
+    els.bar.style.width=((idx+1)/seq.length*100)+'%';
+    if(s.type==='cue'){
+      rungs.forEach(r=>r.classList.remove('now'));
+      els.note.textContent=s.title; els.note.classList.add('breath');
+      els.cue.textContent=s.hint;
+      let left=s.secs;
+      const tick=()=>{
+        if(!playing) return;
+        if(left<=0){idx++;next();return}
+        els.step.textContent='Next note in '+left+' s';
+        left--; timer=setTimeout(tick,1000);
+      };
+      tick();
+    } else {
+      els.note.classList.remove('breath');
+      els.note.textContent=els.hideNotes.checked?'—':nameOf(s.midi);
+      rungs.forEach((r,i)=>r.classList.toggle('now',i===s.pos));
+      stepLabel();
+      if(pitchOn()){
+        runListenNote(s);
+      } else {
+        els.cue.textContent='Match it, hold it...';
+        const d=dur(); playTone(freqOf(s.midi),d*0.85);
+        timer=setTimeout(()=>{
+          if(!playing) return;
+          els.cue.textContent='...let it go.';
+          timer=setTimeout(()=>{idx++;next()},NOTE_GAP_MS);
+        },d*1000);
+      }
+    }
+  }
+
+  const FULL_URL='https://voice-aura-hapticbody.netlify.app';
+  let saved=false;
+
+  function view(v){['before','practice','results'].forEach(n=>{$('v-'+n).hidden=(n!==v)});window.scrollTo({top:0})}
+
+  const fmtDate=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+
+  const KEY='voice-ladder-log';
+  let storageOK=true, memLog=[];
+  function readLog(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):[]}catch(e){storageOK=false;return memLog}}
+  function writeLog(l){try{localStorage.setItem(KEY,JSON.stringify(l))}catch(e){storageOK=false;memLog=l}}
+  function renderTrend(l){
+    const box=$('trendBox'); if(!box) return;
+    const withRes=l.filter(e=>e.resonance);
+    if(withRes.length<2){ box.innerHTML=''; return; }
+    const recent=withRes.slice(-14);
+    const bars=recent.map(e=>{
+      const pct=Math.round(e.resonance.hits/e.resonance.total*100);
+      return '<div class="tcol" style="height:'+Math.max(6,pct)+'%" title="'+fmtDate(e.date)+' · '+pct+'%"></div>';
+    }).join('');
+    box.innerHTML='<div class="trend-box"><h3>Your resonance over time</h3><p class="d">How many notes you matched, session by session.</p><div class="trend">'+bars+'</div><div class="trend-labels"><span>'+fmtDate(recent[0].date)+'</span><span>'+fmtDate(recent[recent.length-1].date)+'</span></div></div>';
+  }
+  function renderLog(){
+    const l=readLog(), box=$('logList'); box.innerHTML='';
+    if(!l.length){box.innerHTML='<p class="note-small">Your saved sessions will appear here.</p>'}
+    renderTrend(l);
+    l.slice().reverse().forEach(e=>{
+      const d=document.createElement('div'); d.className='entry';
+      const res=e.resonance?('matched '+e.resonance.hits+'/'+e.resonance.total+' notes'):'Climb completed';
+      const word=e.checkin&&e.checkin.word?' · "'+escHtml(e.checkin.word)+'"':'';
+      d.innerHTML='<div class="when">'+fmtDate(e.date)+'</div><div class="detail">'+res+word+'</div>';
+      box.appendChild(d);
+    });
+    $('clearLog').hidden=!l.length;
+    $('logNote').innerHTML=storageOK?'':'Your log can\'t be kept between visits in this view. <a href="'+FULL_URL+'" target="_blank" rel="noopener">Open the full page</a> to keep a lasting progress log.';
+  }
+  function fieldNotesText(){
+    const dateStr=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+    const rangeLabel=RANGES.find(r=>r.id===els.range.value).label;
+    const lines=['Expanding the Bandwidth of Your Voice — '+dateStr,'Range: '+rangeLabel];
+    if(lastClimb){
+      lines.push('Resonance: matched '+lastClimb.hits+' of '+lastClimb.total+' notes');
+      lines.push(lastClimb.zones.map(z=>z.name+' '+z.h+'/'+z.of).join(' · '));
+    }
+    return lines.join('\n');
+  }
+  $('copyNotes').addEventListener('click',async()=>{
+    const txt=fieldNotesText();
+    const done=()=>{$('copyNote').textContent='Copied — paste it into your Field Notes page.'};
+    const fail=()=>{$('copyNote').textContent='Copying isn\'t available here — you can select and copy the text yourself.'};
+    try{ await navigator.clipboard.writeText(txt); done(); }
+    catch(e){
+      try{
+        const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        done();
+      }catch(e2){ fail(); }
+    }
+  });
+  $('saveLog').addEventListener('click',()=>{
+    if(saved) return; saved=true; $('saveLog').disabled=true;
+    const id=Date.now(), entry={id,date:id,range:els.range.value};
+    if(lastClimb){ entry.resonance={hits:lastClimb.hits,total:lastClimb.total,zones:lastClimb.zones}; }
+    let l=readLog(); l.push(entry);
+    while(l.length>60){ l.shift(); }
+    writeLog(l);
+    $('saveLog').textContent='Saved';
+    $('saveNote').textContent=storageOK?'Added to your progress below.':'Saved for this visit only.';
+    renderLog();
+  });
+  $('clearLog').addEventListener('click',()=>{if(confirm('Clear all saved sessions from this device?')){writeLog([]);renderLog()}});
+
+  function newSession(){
+    lastClimb=null; saved=false; $('saveLog').disabled=false; $('saveLog').textContent='Save to my progress';
+    $('saveNote').textContent=''; $('copyNote').textContent=''; reset(); view('before');
+  }
+
+  $('toPractice').addEventListener('click',()=>{view('practice');start()});
+  $('again').addEventListener('click',newSession);
+  $('endHere').addEventListener('click',()=>{if(playing||idx>0)finish()});
+
+  async function start(){
+    ensureAudio();
+    if(els.pitchCheck.checked) await ensureMic();
+    if(!seq.length||idx>=seq.length) build();
+    playing=true; els.play.textContent='Pause'; next();
+  }
+  function pause(){ playing=false; clearTimeout(timer); stopTone(); els.play.textContent='Resume'; els.cue.textContent='Paused'; }
+  function finish(){
+    playing=false; clearTimeout(timer);
+    rungs.forEach(r=>r.classList.remove('now'));
+    els.note.classList.add('breath'); els.note.textContent='Swallow and rest';
+    els.cue.textContent='Notice how your voice feels now.';
+    els.play.textContent='Climb again'; seq=[]; idx=0;
+    setTimeout(()=>{ showResults(); },2200);
+  }
+  function reset(){
+    playing=false; clearTimeout(timer); stopTone(); build();
+    els.play.textContent='Start'; els.bar.style.width='0%';
+    rungs.forEach(r=>r.classList.remove('now')); setBand(0);
+    els.note.classList.remove('breath'); els.note.textContent='—';
+    els.cue.textContent=''; els.step.textContent='0 of '+noteCount()+' notes';
+  }
+
+  function showResults(){
+    postProgress('practice-done');
+    saved=false; $('saveLog').disabled=false; $('saveLog').textContent='Save to my progress'; $('saveNote').textContent=''; $('copyNote').textContent='';
+    const total=pitchResults.length, hits=pitchResults.filter(r=>r.hit).length;
+    const zbox=$('zones'); zbox.innerHTML='';
+    if(total){
+      $('scoreBig').textContent=hits+' / '+total; $('scoreSub').textContent='notes matched';
+      const zones=[]; let weakest=null, weakestPct=101;
+      BANDS.forEach((b,bi)=>{
+        const rs=pitchResults.filter(r=>r.band===bi);
+        if(!rs.length) return;
+        const h=rs.filter(r=>r.hit).length, pct=Math.round(h/rs.length*100);
+        zones.push({name:b.name,h,of:rs.length});
+        if(pct<weakestPct){weakestPct=pct; weakest=b.name}
+        const row=document.createElement('div'); row.className='zone';
+        row.innerHTML='<span class="zlabel">'+b.name+'<small style="display:block;font-size:.6875rem;color:var(--muted);font-weight:500">'+b.quality+'</small></span><div class="ztrack"><div class="zfill" style="width:'+pct+'%;background:var('+b.color+')"></div></div><span class="zfrac">'+h+'/'+rs.length+'</span>';
+        zbox.appendChild(row);
+      });
+      $('gapNote').textContent = 'Each zone reflects a different color and texture in how you express yourself. Gaps are not failures—they simply highlight qualities that are less familiar or where tension was held today. ' + (weakest ? ('Your '+weakest.toLowerCase()+' zone is where the gaps are right now — that\'s simply where to put a little more attention next time.') : 'Every zone is open right now.');
+      lastClimb={hits,total,zones,date:Date.now()};
+    } else {
+      $('scoreBig').textContent='—'; $('scoreSub').textContent='Climb complete';
+      $('gapNote').textContent='Pitch check was off for this climb, so there\'s no note-by-note score — just the climb itself.';
+      lastClimb=null;
+    }
+    view('results');
+  }
+
+  els.play.addEventListener('click',()=>playing?pause():start());
+  els.restart.addEventListener('click',()=>{reset();});
+  els.range.addEventListener('change',()=>{reset();});
+  els.dur.addEventListener('input',updateTiming);
+  els.pitchCheck.addEventListener('change',updateTiming);
+  els.vol.addEventListener('input',()=>{if(master)master.gain.value=parseFloat(els.vol.value)});
+  document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('v-practice').hidden&&!['SELECT','INPUT','BUTTON'].includes(document.activeElement.tagName)){e.preventDefault();els.play.click()}});
+
+  renderLog();
+  els.pitchCheck.checked=true; // always start a fresh visit with pitch check on, regardless of browser-remembered form state
+  build(); updateTiming(); setBand(0);
+  els.bandName.textContent='Ready when you are';
+  els.bandHint.textContent='Choose your range below, then press Start.';
+  els.step.textContent='0 of '+noteCount()+' notes';
+})();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice Aura 2.0 (Experimental) · Haptic Body</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #E7EAE3;
+  --surface: #F2F3EE;
+  --surface-subtle: #E1E5DC;
+  --ink: #22302B;
+  --muted: #5C6963;
+  --line: #C8CEC5;
+  --accent: #6D4E7E;
+  --accent-soft: rgba(109, 78, 126, 0.12);
+  --plum-ink: #3E223C;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161B1A;
+    --surface: #1E2523;
+    --surface-subtle: #252E2B;
+    --ink: #E5E9E3;
+    --muted: #9AA7A1;
+    --line: #34403C;
+    --accent: #C3A7DC;
+    --accent-soft: rgba(195, 167, 220, 0.14);
+    --plum-ink: #D8C2E8;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.brand {
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0;
+}
+
+.brand span { font-weight: 400; letter-spacing: 0.08em; }
+
+.badge {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.hero {
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 4vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 58ch;
+  font-size: 0.95rem;
+}
+
+/* ---- Primary Sensory Mirror Stage ---- */
+.stage-wrap {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, #260a21 0%, #140517 62%, #0c0210 100%);
+  box-shadow: 0 20px 50px rgba(16, 4, 19, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+#bloomCanvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 800 / 650;
+  max-height: 72vh;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+#bloomCanvas:active { cursor: grabbing; }
+#bloomCanvas:focus-visible { box-shadow: inset 0 0 0 2px rgba(226, 200, 240, 0.6); }
+
+.stage-pill {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(18, 6, 22, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: rgba(240, 232, 245, 0.9);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.stage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(206, 188, 220, 0.45);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stage-pill[data-state="mic"] .stage-dot {
+  background: #e5a9c8;
+  box-shadow: 0 0 10px rgba(229, 169, 200, 0.85);
+}
+
+.stage-pill[data-state="test"] .stage-dot {
+  background: #9ad9ec;
+  box-shadow: 0 0 10px rgba(154, 217, 236, 0.85);
+}
+
+.stage-pill[data-state="captured"] .stage-dot {
+  background: #f0d59c;
+  box-shadow: 0 0 10px rgba(240, 213, 156, 0.9);
+}
+
+.stage-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  color: rgba(226, 214, 235, 0.52);
+  font-size: 0.74rem;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+/* ---- Primary Controls Strip ---- */
+.primary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.mic-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  padding: 10px 20px;
+  border: 1.5px solid #49233e;
+  background: #49233e;
+  color: #f7f1f6;
+}
+
+.btn-primary:hover { background: #5c2e4f; border-color: #5c2e4f; }
+.btn-primary[data-active="true"] {
+  background: #7c3557;
+  border-color: #7c3557;
+}
+
+.btn-ghost {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-subtle);
+}
+
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-ghost:disabled:hover {
+  background: transparent;
+}
+
+.btn-accent {
+  padding: 9px 16px;
+  font-size: 0.85rem;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--plum-ink);
+}
+
+.btn-accent:hover {
+  background: rgba(109, 78, 126, 0.22);
+}
+
+.btn-accent:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+[hidden] { display: none !important; }
+
+.view-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.slider-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.slider-inline input[type="range"] {
+  width: 112px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.toggle-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-inline input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.error-msg {
+  margin: 10px 4px 0;
+  color: #9e3348;
+  font-size: 0.86rem;
+}
+
+.error-msg[hidden] { display: none; }
+
+.privacy-note {
+  margin: 6px 4px 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.mode-hint {
+  margin: 10px 4px 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.mode-hint strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- Collapsed Drawers (Tuning/Test Tones & Diagnostics) ---- */
+.drawer {
+  margin-top: 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.drawer summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  user-select: none;
+}
+
+.drawer summary::-webkit-details-marker { display: none; }
+
+.drawer summary .sum-meta {
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.drawer summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 12px;
+}
+
+.drawer[open] summary::after { content: "−"; }
+.drawer[open] summary { border-bottom: 1px solid var(--line); }
+
+.drawer-body {
+  padding: 18px;
+}
+
+/* ---- Tuning & Test Tones ---- */
+.tuning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.control-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 0.86rem;
+}
+
+.control-head label { font-weight: 600; }
+.control-head output {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.control-card input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.control-desc {
+  margin: 5px 0 0;
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+
+.tone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.tone-header h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.tone-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tone-group {
+  margin-top: 12px;
+}
+
+.tone-group-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin: 0 0 7px;
+  font-weight: 600;
+}
+
+.tone-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tone-btn {
+  padding: 7px 13px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+}
+
+.tone-btn:hover { border-color: var(--accent); }
+.tone-btn[aria-pressed="true"] {
+  background: #49233e;
+  border-color: #49233e;
+  color: #f8f2f7;
+}
+
+.tone-note {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  min-height: 1.3em;
+}
+
+/* ---- Diagnostic Panel ---- */
+.diag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.metric-box {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.metric-k {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.metric-v {
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.metric-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin: 2px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 7px;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #9b7ea9, #c887a7);
+  border-radius: 999px;
+  transition: width 0.06s linear;
+}
+
+.harm-section {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.harm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.harm-head span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.harm-bars {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+  height: 76px;
+  align-items: end;
+}
+
+.harm-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.harm-bar {
+  width: 100%;
+  max-width: 24px;
+  min-height: 3px;
+  height: 4%;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, rgba(160, 128, 184, 0.9), rgba(112, 74, 128, 0.65));
+  transition: height 0.06s linear;
+}
+
+.harm-lbl {
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.note-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(180, 170, 196, 0.35);
+}
+
+.note-key {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.note-key-cell {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.note-key-cell i {
+  display: block;
+  height: 14px;
+  border-radius: 5px;
+  margin-bottom: 3px;
+}
+
+.map-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 0.82rem;
+}
+
+.map-table th,
+.map-table td {
+  text-align: left;
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.map-table th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 600px) {
+  .page { padding: 16px 14px 44px; }
+  .primary-bar { padding: 12px 14px; }
+  .harm-bars { gap: 3px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topbar">
+    <p class="brand">The Embodiment Guide <span>by Haptic Body</span></p>
+    <span class="badge">Voice Aura 2.0 · Isolated Prototype</span>
+  </div>
+
+  <header class="hero">
+    <h1>Inner Bloom</h1>
+    <p>A live three-dimensional acoustic mirror. Your pitch, loudness, overtones, brightness, breath texture, and steadiness directly shape the form—and settle to stillness in silence.</p>
+  </header>
+
+  <section class="stage-wrap" aria-label="Voice Aura 2.0 three-dimensional sensory mirror">
+    <canvas
+      id="bloomCanvas"
+      tabindex="0"
+      aria-label="Three-dimensional Voice Aura Inner Bloom. Drag or use arrow keys to rotate; scroll or use the zoom slider to zoom."
+    ></canvas>
+    <div class="stage-pill" id="stagePill" data-state="idle" role="status" aria-live="polite">
+      <span class="stage-dot" aria-hidden="true"></span>
+      <span id="stageStatus">Resting · Silent</span>
+    </div>
+    <span class="stage-hint" aria-hidden="true">Drag or arrow keys to orbit · Scroll to zoom</span>
+  </section>
+
+  <section class="primary-bar" aria-label="Primary controls">
+    <div class="mic-group">
+      <button type="button" id="micBtn" class="btn-primary" data-active="false">Start Microphone</button>
+      <button type="button" id="captureBtn" class="btn-accent" disabled title="Lock the live or just-sung 3D bloom in place so you can rotate it and save a PNG">Freeze Moment</button>
+      <button type="button" id="savePngBtn" class="btn-accent" hidden>Save PNG</button>
+      <button type="button" id="releaseBtn" class="btn-ghost" hidden>Unfreeze</button>
+      <button type="button" id="resetViewBtn" class="btn-ghost">Reset View</button>
+    </div>
+
+    <div class="view-group">
+      <label class="slider-inline" for="zoomSlider">
+        Zoom
+        <input id="zoomSlider" type="range" min="0.65" max="1.95" step="0.02" value="1.00">
+      </label>
+
+      <label class="toggle-inline" title="Pauses at the peak of each tone instead of fading to an empty shell; resumes live when you sing again">
+        <input id="holdToggle" type="checkbox">
+        Auto-hold after singing
+      </label>
+
+      <label class="toggle-inline">
+        <input id="reducedMotionToggle" type="checkbox">
+        Reduced motion
+      </label>
+    </div>
+  </section>
+
+  <p id="modeHint" class="mode-hint">In silence, the bloom returns to an empty shell. Click <strong>Freeze Moment</strong> during or right after a tone to lock it in 3D and save a PNG.</p>
+  <p id="errorMsg" class="error-msg" role="alert" hidden></p>
+  <p class="privacy-note">Audio is processed locally via the Web Audio API. No recordings are stored or transmitted.</p>
+
+  <!-- Collapsed by default: Experimental Tuning & Synthetic Test Tones -->
+  <details class="drawer" id="tuningDrawer">
+    <summary>
+      <span>Sensitivity, Responsiveness &amp; Synthetic Test Tones</span>
+      <span class="sum-meta">Validate individual responses</span>
+    </summary>
+    <div class="drawer-body">
+      <div class="tuning-grid">
+        <div class="control-card">
+          <div class="control-head">
+            <label for="sensitivitySlider">Sensitivity</label>
+            <output id="sensitivityOut">1.00×</output>
+          </div>
+          <input id="sensitivitySlider" type="range" min="0.4" max="2.2" step="0.05" value="1.0">
+          <p class="control-desc">Scales input gain and lowers or raises the silence gate above room noise.</p>
+        </div>
+
+        <div class="control-card">
+          <div class="control-head">
+            <label for="responsivenessSlider">Responsiveness</label>
+            <output id="responsivenessOut">Balanced</output>
+          </div>
+          <input id="responsivenessSlider" type="range" min="0.15" max="0.95" step="0.05" value="0.55">
+          <p class="control-desc">Controls how quickly the form responds to onset and settles back during silence.</p>
+        </div>
+      </div>
+
+      <div class="tone-header">
+        <h3>Synthetic Test Tones</h3>
+        <div class="tone-actions">
+          <label class="toggle-inline">
+            <input id="audibleToggle" type="checkbox">
+            Hear test tone
+          </label>
+          <button type="button" id="stopToneBtn" class="btn-ghost" disabled>Stop Tone</button>
+        </div>
+      </div>
+      <p class="control-desc" style="margin-top:0">
+        Synthetic tones pass through the exact same Web Audio analyser pipeline as the microphone so you can test pitch, amplitude, vowel harmonics, breathiness, and stability independently.
+      </p>
+
+      <div id="toneGroups"></div>
+      <p id="toneNote" class="tone-note" role="status"></p>
+    </div>
+  </details>
+
+  <!-- Collapsed by default: Live Acoustic Diagnostics -->
+  <details class="drawer" id="diagDrawer">
+    <summary>
+      <span>Live Acoustic Diagnostics</span>
+      <span class="sum-meta">Inspect real-time measurements</span>
+    </summary>
+    <div class="drawer-body">
+      <div class="diag-grid">
+        <div class="metric-box">
+          <p class="metric-k">Fundamental (f0)</p>
+          <p class="metric-v"><span class="note-swatch" id="dNoteSwatch" aria-hidden="true"></span><span id="dF0">—</span></p>
+          <p class="metric-sub" id="dF0Sub">Unvoiced</p>
+        </div>
+
+        <div class="metric-box">
+          <p class="metric-k">RMS Amplitude</p>
+          <p class="metric-v" id="dRms">—</p>
+          <p class="metric-sub" id="dRmsSub">Gate: —</p>
+          <div class="meter-track"><div class="meter-fill" id="mRms"></div></div>
+        </div>
+
+        <div class="metric-box">
+          <p class="metric-k">Spectral Centroid</p>
+          <p class="metric-v" id="dCent">—</p>
+          <p class="metric-sub" id="dCentSub">Brightness</p>
+          <div class="meter-track"><div class="meter-fill" id="mCent"></div></div>
+        </div>
+
+        <div class="metric-box">
+          <p class="metric-k">Spectral Flatness</p>
+          <p class="metric-v" id="dFlat">—</p>
+          <p class="metric-sub" id="dFlatSub">Tonal vs. breathy</p>
+          <div class="meter-track"><div class="meter-fill" id="mFlat"></div></div>
+        </div>
+
+        <div class="metric-box">
+          <p class="metric-k">Pitch Stability</p>
+          <p class="metric-v" id="dStab">—</p>
+          <p class="metric-sub" id="dStabSub">σ: 0.00 semitones</p>
+          <div class="meter-track"><div class="meter-fill" id="mStab"></div></div>
+        </div>
+      </div>
+
+      <div class="harm-section">
+        <div class="harm-head">
+          <strong style="font-size:0.84rem">Harmonic Distribution &amp; Note Colors (H1–H12)</strong>
+          <span id="dFormants">Formant balance · F1 — · F2 — · F3 —</span>
+        </div>
+        <div class="harm-bars" id="harmBars"></div>
+        <div class="note-key" id="noteKey" aria-label="Twelve-note color key"></div>
+      </div>
+
+      <table class="map-table" aria-label="Acoustic to visual mapping reference">
+        <thead>
+          <tr>
+            <th>Measurement</th>
+            <th>Visual Target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fundamental Note (f0)</td>
+            <td>Foreground soft gradient hue (core, forward filaments &amp; rim tint) + shell fold frequency</td>
+          </tr>
+          <tr>
+            <td>Overtones (H3–H12) &amp; Formants</td>
+            <td>Background soft gradient expressions &amp; recessed filaments in each overtone's own note color</td>
+          </tr>
+          <tr>
+            <td>RMS Amplitude</td>
+            <td>Fills the empty resting shell from center outward, expanding aperture &amp; foreground bloom</td>
+          </tr>
+          <tr>
+            <td>Spectral Centroid</td>
+            <td>Mother-of-pearl thin-film iridescence phase &amp; pearl highlight temperature</td>
+          </tr>
+          <tr>
+            <td>Spectral Flatness</td>
+            <td>Membrane micro-grain / frosted translucency &amp; soft filament diffusion vs. sleek sheen</td>
+          </tr>
+          <tr>
+            <td>Pitch Stability</td>
+            <td>Central convergence focus knot vs. orbital crossing &amp; traveling wave interference</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</main>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
